@@ -15,6 +15,16 @@ on:
         description: 'Default kernel version'
         required: true
         type: string
+      kernel_channel_default:
+        description: 'Default kernel channel (mainline or stable)'
+        required: false
+        type: string
+        default: 'mainline'
+      kernel_channel:
+        description: 'Kernel channel from user input'
+        required: false
+        type: string
+        default: ''
       desktop_env:
         description: 'Desktop environment from user input (overrides matrix default)'
         required: false
