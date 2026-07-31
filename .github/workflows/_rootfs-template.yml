@@ -86,6 +86,7 @@ jobs:
 
       - name: Download kernel bundle
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           UPSTREAM_REPO: code002-2/Xiaomi-pad-6s-pro-Linux
         run: |
           KERNEL_VER="${{ inputs.kernel_version_default }}"
@@ -115,8 +116,6 @@ jobs:
           echo "从 $BUNDLE_REPO 下载 $BUNDLE_TAG ..."
           gh release download "$BUNDLE_TAG" \
             --pattern "*.deb" --repo "$BUNDLE_REPO" --clobber
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build RootFS
         id: build
