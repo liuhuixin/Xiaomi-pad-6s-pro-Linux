@@ -470,7 +470,7 @@ capture_package_list() {
 #   参数: <output_dir> (默认: firmware-xiaomi-sheng/usr/lib)
 # ---------------------------------------------------------------------------
 download_firmware() {
-    local outdir="${1:-firmware-xiaomi-sheng/usr/lib}"
+    local outdir="${1:-firmware-xiaomi-sheng/usr/lib/firmware}"
     mkdir -p "$outdir"
     local tmpdir
     tmpdir=$(mktemp -d)
