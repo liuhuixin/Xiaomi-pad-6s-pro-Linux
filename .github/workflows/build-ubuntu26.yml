@@ -6,7 +6,7 @@ on:
       kernel_version:
         description: '内核版本'
         required: true
-        default: '7.0'
+        default: '7.1'
       kernel_channel:
         description: '内核通道'
         required: true
@@ -50,7 +50,7 @@ jobs:
     with:
       distro: ubuntu
       script: build-ubuntu26-rootfs.sh
-      kernel_version_default: '7.0'
+      kernel_version_default: '7.1'
       kernel_channel_default: 'mainline'
       kernel_channel: ${{ github.event.inputs.kernel_channel }}
       desktop_env: ${{ github.event.inputs.desktop_env }}
