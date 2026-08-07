@@ -111,6 +111,10 @@ make -j"$(nproc)" ARCH=arm64 CC="ccache clang" LLVM=1 INSTALL_MOD_PATH="../linux
 # Safely remove build symlinks in module directories
 find "../linux-xiaomi-sheng/lib/modules" -type l -name "build" -delete 2>/dev/null || true
 
+# Generate modules.dep and modules.alias so udev can autoload modules on first boot
+echo "正在运行 depmod 生成模块依赖..."
+depmod -b "../linux-xiaomi-sheng" "$_kernel_version" 2>/dev/null || echo "警告: depmod 失败，postinst 会重试"
+
 # --- Build EFI boot image ---
 if command -v ukify &>/dev/null; then
     # Locate or build initramfs
@@ -148,6 +152,13 @@ cd ..
 
 # --- Firmware injection ---
 download_firmware
+
+# --- CS35L43 speaker DSP firmware (not in upstream linux-firmware repo) ---
+if [ -d "../firmware/cirrus" ]; then
+    echo "正在注入 CS35L43 扬声器 DSP 固件..."
+    mkdir -p "../firmware-xiaomi-sheng/usr/lib/firmware/cirrus"
+    cp -r ../firmware/cirrus/* "../firmware-xiaomi-sheng/usr/lib/firmware/cirrus/"
+fi
 
 # --- ALSA UCM2 injection ---
 download_alsa_ucm

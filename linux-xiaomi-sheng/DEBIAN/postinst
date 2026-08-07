@@ -1,0 +1,25 @@
+#!/bin/bash
+set -e
+
+# Regenerate module dependency lists after installation
+# so udev can autoload audio and other modules on first boot.
+for moddir in /usr/lib/modules/*/modules.dep /lib/modules/*/modules.dep; do
+    [ -f "$moddir" ] || continue
+    kver=$(basename "$(dirname "$moddir")")
+    echo "postinst: running depmod for $kver..."
+    depmod "$kver" 2>/dev/null || true
+done
+
+# If an initramfs generator is available, update it so the new
+# kernel modules are available in early boot.
+if command -v update-initramfs >/dev/null 2>&1; then
+    update-initramfs -u -k all 2>/dev/null || true
+elif command -v dracut >/dev/null 2>&1; then
+    for moddir in /usr/lib/modules/*/modules.dep /lib/modules/*/modules.dep; do
+        [ -f "$moddir" ] || continue
+        kver=$(basename "$(dirname "$moddir")")
+        dracut --force "/boot/initramfs-${kver}.img" "$kver" 2>/dev/null || true
+    done
+fi
+
+exit 0

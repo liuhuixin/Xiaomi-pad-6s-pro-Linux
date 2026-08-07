@@ -3,4 +3,7 @@ Version: 1.0
 Architecture: arm64
 Maintainer: map220v
 Depends: alsa-ucm-conf
+Recommends: wireplumber, alsa-utils
 Description: Alsa Use Case Configuration for Xiaomi Pad 6s Pro
+ Includes WirePlumber pro-audio profile config, modprobe.d arm64 fix,
+ and module load ordering for the SM8550 audio subsystem.

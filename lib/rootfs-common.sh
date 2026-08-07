@@ -480,7 +480,17 @@ download_firmware() {
         return 1
     }
     if [ -d "$tmpdir/fw/lib" ]; then
+        # Copy contents from lib/ (standard linux-firmware layout)
         cp -r "$tmpdir/fw/lib"/* "$outdir/"
+        # Also copy any firmware files at the repo root that aren't under lib/
+        # (e.g. Xiaomi-Pad6SPro-tplg.bin which may be at qcom/sm8550/ root)
+        for item in "$tmpdir/fw"/*; do
+            [ -e "$item" ] || continue
+            base=$(basename "$item")
+            [ "$base" = "lib" ] && continue
+            [ "$base" = ".git" ] && continue
+            cp -r "$item" "$outdir/" 2>/dev/null || true
+        done
     else
         cp -r "$tmpdir/fw"/* "$outdir/" 2>/dev/null || true
     fi

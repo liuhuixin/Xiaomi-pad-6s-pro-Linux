@@ -1,0 +1,13 @@
+#!/bin/bash
+set -e
+
+# Restore/save the ALSA mixer state so speaker amplifier switches,
+# PCM sources, and volume levels are applied on boot.
+# alsa-restore.service normally handles this, but this ensures the
+# Xiaomi-specific card state is captured.
+if command -v alsactl >/dev/null 2>&1; then
+    # Try to restore existing saved state (if present)
+    alsactl restore 2>/dev/null || true
+fi
+
+exit 0
