@@ -3,7 +3,7 @@ Description=Xiaomi DevAuth Service
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/xiaomi_devauth
+ExecStart=/usr/local/bin/sheng-devauth
 Restart=on-failure
 RestartSec=5s
 

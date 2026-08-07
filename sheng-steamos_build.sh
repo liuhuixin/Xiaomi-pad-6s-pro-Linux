@@ -268,7 +268,7 @@ printf 'root:%s\n' "$PASSWORD" | chroot "$ROOTDIR" chpasswd
 
 echo "$HOSTNAME" > "$ROOTDIR/etc/hostname"
 echo "127.0.1.1 $HOSTNAME" >> "$ROOTDIR/etc/hosts"
-echo "%wheel ALL=(ALL:ALL) NOPASSWD: ***" > "$ROOTDIR/etc/sudoers.d/wheel"
+echo "%wheel ALL=(ALL:ALL) NOPASSWD: ALL" > "$ROOTDIR/etc/sudoers.d/wheel"
 chmod 440 "$ROOTDIR/etc/sudoers.d/wheel"
 
 # ==========================================================================
@@ -433,15 +433,9 @@ case "$OUTPUT_TYPE" in
         echo "============================================="
         ;;
     sd)
-        SD_DIR="sheng-steamos_sd_${TIMESTAMP}"
-        ABL_PATH="abl/sm8550/abl_signed-SM8550.elf"
-        [ ! -f "$ABL_PATH" ] && ABL_PATH=""
-        create_sd_card_image "$ROOTFS_IMG" "$SD_DIR" "$ABL_PATH"
-        echo ""
-        echo "============================================="
-        echo " SD card image: ${SD_DIR}/xiaomi-sheng-gaming-os.img"
-        echo " Flash script:  ${SD_DIR}/flash_sd.sh"
-        echo "============================================="
+        echo "Error: SD card image output is not yet implemented." >&2
+        echo "       Use --output=image or --output=bootimg instead." >&2
+        exit 1
         ;;
     bootimg)
         echo "Generating boot.img..."

@@ -79,6 +79,17 @@ fix_wifi_firmware() {
     local rootdir="$1"
     local fw_subdir="${2:-lib/firmware/ath12k/WCN7850/hw2.0}"
     local fw_path="$rootdir/$fw_subdir"
+
+    # On usr-merged systems (Arch, Fedora, NixOS), /lib is a symlink to
+    # /usr/lib, but the default path may not resolve if /lib doesn't exist.
+    # Fall back to usr/lib/firmware/... if the lib/ path is empty.
+    if [ ! -f "$fw_path/board-2.bin" ]; then
+        local usr_path="${fw_path/lib\/firmware/usr\/lib\/firmware}"
+        if [ -f "$usr_path/board-2.bin" ]; then
+            fw_path="$usr_path"
+        fi
+    fi
+
     if [ -f "$fw_path/board-2.bin" ]; then
         cp "$fw_path/board-2.bin" "$fw_path/board.bin"
         echo "board.bin 伪装成功"

@@ -9,6 +9,9 @@ set -euo pipefail
 
 source "$(dirname "$0")/lib/rootfs-common.sh"
 
+# --- Architecture ---
+ARCH="arm64"
+
 # --- ccache configuration ---
 if [ -z "${CCACHE_DIR:-}" ]; then
     export CCACHE_DIR="/home/runner/.ccache"

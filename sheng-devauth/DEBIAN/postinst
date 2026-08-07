@@ -1,0 +1,13 @@
+#!/bin/bash
+set -e
+
+# Enable the devauth service if the binary exists
+if [ -x /usr/local/bin/sheng-devauth ]; then
+    systemctl enable sheng-devauth.service 2>/dev/null || true
+    systemctl start sheng-devauth.service 2>/dev/null || true
+else
+    echo "sheng-devauth: binary not found at /usr/local/bin/sheng-devauth" >&2
+    echo "sheng-devauth: service will start after binary is installed" >&2
+fi
+
+exit 0
